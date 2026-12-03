@@ -145,19 +145,36 @@
       // site ao vivo por cima do print: anima, rola e responde como o real, sem sair daqui
       var lv = lives[mode];
       Object.keys(lives).forEach(function(k){ lives[k].innerHTML = ''; lives[k].classList.remove('on'); });
-      // versão desktop numa tela de celular: o site ao vivo ficaria minúsculo, então mostra o print da página inteira
-      var live = p.live && !(mode === 'desktop' && isSmall());
+      // todos os modelos abrem navegáveis (o print só fica de reserva se o site não carregar)
+      var live = p.live;
       vw_.classList.toggle('is-live', !!live); vw_.classList.remove('live-on');
       clearTimeout(liveT);
       if (live){
-        var fr = document.createElement('iframe');
-        fr.title = 'Site de ' + p.name + ' ao vivo';
-        fr.src = p.live;
-        fr.setAttribute('sandbox', 'allow-scripts allow-same-origin'); // sem pop-up, sem formulário, sem tirar o lead daqui
-        fr.setAttribute('referrerpolicy', 'no-referrer');
-        fr.setAttribute('loading', 'eager');
-        lv.appendChild(fr); fitLive();
-        var t = token = (token || 0) + 1;
+        var t = token = (token || 0) + 1, resets = 0, noteT;
+        // os exemplos são só para ver: nenhum botão ou link leva para outro lugar.
+        // O sandbox já barra nova aba, formulário e troca da página principal; se um link tentar
+        // trocar a página dentro do exemplo, o quadro é refeito na página do projeto (sem sujar o "voltar").
+        var mk = function(){
+          var fr = document.createElement('iframe');
+          fr.title = 'Site de ' + p.name + ' ao vivo (exemplo, os botões não levam a outro lugar)';
+          fr.src = p.live;
+          fr.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+          fr.setAttribute('referrerpolicy', 'no-referrer');
+          fr.setAttribute('loading', 'eager');
+          var loads = 0;
+          fr.addEventListener('load', function(){
+            if (t !== token) return;
+            loads++;
+            if (loads === 1){ setTimeout(showLive, 700); return; }
+            if (!shown || resets > 8) return;
+            resets++;
+            lv.innerHTML = ''; mk(); lv.firstChild.addEventListener('load', function(){ lv.classList.add('on'); }, { once: true });
+            hintTxt.textContent = 'Exemplo ao vivo: os botões não levam a outro lugar';
+            hint.classList.remove('off'); clearTimeout(noteT);
+            noteT = setTimeout(function(){ hint.classList.add('off'); }, 3500);
+          });
+          lv.appendChild(fr); fitLive();
+        };
         // enquanto o site carrega, o print fica parado (sem rolagem) para o lead não rolar uma tela que vai ser trocada
         var shown = false, showLive = function(){
           if (t !== token || shown) return; shown = true; clearTimeout(liveT);
@@ -165,7 +182,7 @@
           hintTxt.textContent = mode === 'desktop' ? 'Site ao vivo · role dentro da tela' : 'Site ao vivo · deslize dentro da tela';
           liveT = setTimeout(function(){ hint.classList.add('off'); }, 4500);
         };
-        fr.addEventListener('load', function(){ setTimeout(showLive, 700); });
+        mk();
         // site que não abre: desiste do ao vivo e libera o print rolável
         liveT = setTimeout(function(){ if (t === token && !shown){ shown = true; lv.innerHTML = ''; vw_.classList.remove('is-live'); hintTxt.textContent = 'Role para ver a página inteira'; } }, 12000);
         hintTxt.textContent = 'Carregando o site ao vivo…';
