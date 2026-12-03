@@ -1,0 +1,102 @@
+/* =====================================================================
+   SERVIÇOS POR OBJETIVO ("Qual é o seu objetivo agora?")
+   Computador: objetivos à esquerda, o serviço que resolve à direita.
+   Celular: cada objetivo abre o seu serviço logo abaixo (sanfona).
+   ===================================================================== */
+.gl{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:repeat(4,auto) 1fr;gap:0 clamp(20px,3vw,44px);align-items:start;max-width:1180px;margin:0 auto}
+.gl-item{display:contents}
+.gl-item:nth-child(1) .gl-tab{grid-row:1}
+.gl-item:nth-child(2) .gl-tab{grid-row:2}
+.gl-item:nth-child(3) .gl-tab{grid-row:3}
+.gl-item:nth-child(4) .gl-tab{grid-row:4}
+.gl-tab{grid-column:1;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;margin-bottom:10px;
+  padding:16px 18px 16px 16px;border-radius:22px;text-align:left;color:#0a1330;background:transparent;border:1px solid rgba(10,19,48,.1);
+  transition:background .3s var(--ease-out),border-color .3s var(--ease-out),box-shadow .35s var(--ease-out),transform .35s var(--ease-out)}
+.gl-tab .plan-ico{width:48px;height:48px;border-radius:14px}
+.gl-tab .plan-ico svg{width:29px;height:29px}
+.gl-txt{display:grid;gap:5px}
+.gl-txt small{font:600 10.5px/1.2 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:#3b4865}
+.gl-txt b{font-family:var(--f-d);font-stretch:108%;font-weight:720;font-size:clamp(17px,1.45vw,20px);line-height:1.22;letter-spacing:-.01em;color:#0a1330}
+.gl-go{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#3b4865;background:rgba(10,19,48,.05);transition:background .3s,color .3s,transform .4s var(--spring)}
+.gl-go svg{width:16px;height:16px;stroke-width:2.4}
+@media (hover:hover){
+  .gl-tab:hover{background:rgba(255,255,255,.6);border-color:rgba(10,19,48,.16)}
+  .gl-tab:hover .gl-go{transform:translateX(3px)}
+}
+.gl-item.is-on .gl-tab{background:linear-gradient(165deg,#fff,rgba(255,255,255,.9));border-color:rgba(2,69,242,.28);
+  box-shadow:inset 0 1px 0 #fff,0 22px 44px -30px rgba(10,19,48,.5)}
+.gl-item.is-on .gl-go{color:#fff;background:var(--blue)}
+.gl-tab:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* painel do serviço: mesmo cartão escuro dos planos */
+.gl-panel{grid-column:2;grid-row:1/span 5;align-self:start}
+.gl-panel[hidden]{display:none}
+.gl-card{position:relative;padding:clamp(24px,2.6vw,34px);border-radius:26px;color:#fff;
+  background:radial-gradient(70% 55% at 100% 0%,color-mix(in srgb,var(--ga,#3f74ff) 22%,transparent),transparent 70%),linear-gradient(180deg,#121b40,#0a1130);
+  border:1px solid #27335f;box-shadow:0 2px 4px rgba(5,10,30,.25),0 30px 60px -30px rgba(5,10,30,.8)}
+.gl-item:nth-child(1){--ga:#ff5c86}.gl-item:nth-child(2){--ga:#9d74ff}.gl-item:nth-child(3){--ga:#3f74ff}.gl-item:nth-child(4){--ga:#2fc6e6}
+.gl-panel.is-in .gl-card{animation:gl-in .5s var(--ease-out) both}
+@keyframes gl-in{from{opacity:0;transform:translateY(12px)}}
+.gl-top{display:flex;align-items:center;gap:14px}
+.gl-top .plan-ico{width:52px;height:52px;border-radius:15px}
+.gl-top .plan-ico svg{width:32px;height:32px}
+.gl-for{font:600 10.5px/1.2 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:#a9c0ff}
+.gl-top .plan-badge{margin-left:auto;white-space:nowrap;flex:none}
+.gl-card h3{margin-top:20px;font-family:var(--f-d);font-stretch:110%;font-size:clamp(26px,2.4vw,32px);font-weight:760;letter-spacing:-.02em;line-height:1.1;color:#fff}
+.gl-card h3 a{color:inherit}
+.gl-aka{margin-top:6px;font-size:14px;color:#a9b6dc}
+.gl-who{margin-top:14px;max-width:52ch;font-size:16px;line-height:1.55;color:#e1e7f8}
+.gl-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;font-weight:600;color:#fff}
+.gl-meta span{display:inline-flex;align-items:center;gap:7px}
+.gl-meta svg{width:15px;height:15px;stroke-width:2.6;color:#7dffb0}
+.gl-inc{margin-top:22px;padding-top:20px;border-top:1px solid #27335f}
+.gl-inc .plan-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+.gl-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
+.gl-act .plan-more{margin-top:0}
+.gl-after{margin-top:clamp(28px,3.4vw,44px)}
+
+@media (max-width:900px){
+  .gl{display:block}
+  .gl-item{display:block;margin-bottom:12px}
+  .gl-tab{margin-bottom:0}
+  .gl-item.is-on .gl-go{transform:rotate(90deg)}
+  .gl-panel{margin-top:10px}
+  .gl-inc .plan-list{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .gl-tab{gap:12px;padding:14px 14px 14px 12px;border-radius:18px}
+  .gl-tab .plan-ico{width:42px;height:42px;border-radius:12px}
+  .gl-tab .plan-ico svg{width:25px;height:25px}
+  .gl-go{width:30px;height:30px}
+  .gl-card{border-radius:22px}
+  .gl-act .btn{width:100%}
+  .gl-act{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .gl-panel.is-in .gl-card{animation:none}
+}
+
+/* =====================================================================
+   TUDO INCLUSO (versão limpa): 8 itens em grade, sem cartões
+   ===================================================================== */
+.inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1180px;margin:0 auto;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.inc li{display:flex;flex-direction:column;gap:16px;padding:clamp(22px,2.4vw,30px);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.inc .plan-ico{width:46px;height:46px;border-radius:14px}
+.inc .plan-ico svg{width:22px;height:22px;stroke-width:2.2;filter:none}
+.inc b{display:block;font-family:var(--f-d);font-stretch:110%;font-size:18px;font-weight:740;letter-spacing:-.01em;line-height:1.2;color:#fff}
+.inc p{margin-top:6px;font-size:15px;line-height:1.5;color:var(--text-3)}
+.ent-clean .band{margin-top:clamp(28px,3.4vw,44px)}
+@media (max-width:900px){
+  .inc{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .inc{grid-template-columns:1fr;border-left:0;border-top:0}
+  .inc li{flex-direction:row;align-items:center;gap:14px;padding:14px 2px;border-right:0}
+  .inc li:last-child{border-bottom:0}
+  .inc .plan-ico{width:40px;height:40px;border-radius:12px}
+  .inc .plan-ico svg{width:19px;height:19px}
+  .inc b{font-size:16px}
+  .inc p{margin-top:3px;font-size:14px;line-height:1.4}
+  .ent-clean .band{flex-direction:column;align-items:stretch;text-align:center}
+  .ent-clean .band .btn{width:100%}
+}

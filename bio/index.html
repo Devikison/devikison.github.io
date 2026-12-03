@@ -75,8 +75,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
   .page{border-radius:34px;overflow:hidden;min-height:calc(100dvh - 56px);box-shadow:0 0 0 1px var(--line),0 60px 120px -40px rgba(2,10,60,.9)}
 }
 
-/* ---------- faixa da Black Friday (some sozinha no fim da promoção, via /bf.js) ---------- */
-html.bf-ended .bf-only{display:none!important}
 .bf-bar{position:relative;z-index:6;display:flex;align-items:center;height:38px;overflow:hidden;background:var(--volt);color:#0b1400;
   font:700 12.5px/1 var(--f-d);font-stretch:108%;letter-spacing:.01em;text-transform:uppercase}
 .bf-run{display:flex;width:max-content;animation:bfrun 22s linear infinite}
@@ -298,10 +296,6 @@ body.lock{overflow:hidden}
 <div class="amb" aria-hidden="true"></div>
 
 <main class="page">
-  <!-- ===================== FAIXA BLACK FRIDAY ===================== -->
-  <a class="bf-bar bf-only" href="/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=black_friday#precos" data-ev="black_friday_faixa" aria-label="Black Friday: descontos de até 49% por tempo limitado. Ver ofertas">
-    <span class="bf-run" aria-hidden="true"><span><svg class="i"><use href="#i-tag"/></svg><b>Black Friday</b> Aproveite: descontos de até 49% por tempo limitado</span><span><svg class="i"><use href="#i-tag"/></svg><b>Black Friday</b> Aproveite: descontos de até 49% por tempo limitado</span><span><svg class="i"><use href="#i-tag"/></svg><b>Black Friday</b> Aproveite: descontos de até 49% por tempo limitado</span><span><svg class="i"><use href="#i-tag"/></svg><b>Black Friday</b> Aproveite: descontos de até 49% por tempo limitado</span></span>
-  </a>
   <!-- ===================== CAPA ===================== -->
   <header class="cover">
     <p class="cover-word rise" style="--d:0" aria-hidden="true">Descomplica<span>Site</span></p>
@@ -326,7 +320,7 @@ body.lock{overflow:hidden}
       <span class="hc-body">
         <span class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>Site oficial</span>
         <span class="hc-title" style="display:block">Apareça no Google. <em>Venda no WhatsApp.</em></span>
-        <span class="hc-sub" style="display:block">Veja os preços, os projetos entregues e faça o diagnóstico grátis do seu negócio.</span>
+        <span class="hc-sub" style="display:block">Veja os serviços, os projetos entregues e faça o diagnóstico grátis do seu negócio.</span>
         <span class="btn"><span class="knob"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="bt">Acessar o site</span></span>
       </span>
     </a>
@@ -432,7 +426,6 @@ body.lock{overflow:hidden}
   </div>
 </div>
 
-<script src="/bf.js"></script>
 <script src="/bio/bio.js"></script>
 </body>
 </html>
