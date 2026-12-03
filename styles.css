@@ -1514,3 +1514,21 @@ html:not(.bf-ended) .plans .plan{padding-top:36px}
   .pc-zoom{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(2,4,10,.72)}
   .rolando .aurora,.rolando .btn-primary,.rolando .bf-flame,.rolando .bf-live i,.rolando .pg-bf .bf-dot,.rolando .fab-ring{animation-play-state:paused!important}
 }
+
+/* rodapé: confiança (horário, links legais, opinião) */
+.ft-hours{margin-top:12px;font-size:14px;line-height:1.6;color:var(--text-3)}
+.ft-hours a{color:var(--text-2);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px;transition:color .2s}
+.ft-hours a:hover{color:#fff}
+.ft-law{display:flex;flex-wrap:wrap;gap:4px 18px}
+.ft-law a{display:inline-flex;align-items:center;min-height:32px;color:var(--text-2);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px;transition:color .2s}
+.ft-law a:hover,.ft-law a:focus-visible{color:#fff}
+@media (max-width:767px){.ft-hours{text-align:center}.ft-law{justify-content:center}}
+/* páginas legais */
+.pg-legal{max-width:72ch;font-size:16.5px;line-height:1.72;color:var(--text-2)}
+.pg-legal h2{margin:44px 0 12px;font-size:clamp(21px,2.2vw,26px);font-weight:750;line-height:1.2;letter-spacing:-.01em;color:var(--text)}
+.pg-legal h2:first-child{margin-top:0}
+.pg-legal p+p,.pg-legal p+ul,.pg-legal ul+p{margin-top:14px}
+.pg-legal ul{display:grid;gap:8px;padding-left:1.2em;list-style:disc}
+.pg-legal strong{color:var(--text)}
+.pg-legal a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.pg-legal .upd{margin-top:40px;font-size:14px;color:var(--text-3)}
